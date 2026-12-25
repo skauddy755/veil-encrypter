@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172337">
+  <title>Message Encrypter</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">🔐 Message Encrypter</a>
+    <span class="header-note">Local encryption tool</span>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">CREATE AN ENCRYPTED MESSAGE</p>
+    <h1>Encrypter</h1>
+    <p class="muted">Enter a message and a passphrase. Encryption happens in this browser; the passphrase is never uploaded or saved.</p>
+
+    <form id="encrypt-form" class="panel">
+      <label for="message">Message</label>
+      <textarea id="message" rows="9" placeholder="Write your message here… emojis are supported." required></textarea>
+
+      <label for="passphrase">Passphrase</label>
+      <div class="input-row">
+        <input id="passphrase" type="password" autocomplete="off" spellcheck="false"
+               placeholder="Use a long, strong passphrase" required>
+        <button id="toggle-passphrase" class="icon-button" type="button">Show</button>
+      </div>
+
+      <label for="confirm-passphrase">Confirm passphrase</label>
+      <input id="confirm-passphrase" type="password" autocomplete="off"
+             placeholder="Enter it again" required>
+
+      <button id="encrypt-button" class="primary-button" type="submit">Encrypt message</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="output-panel" class="panel output-panel" hidden>
+      <div class="output-heading">
+        <div>
+          <p class="eyebrow">ENCRYPTED PAYLOAD</p>
+          <h2>Ready to publish</h2>
+        </div>
+        <span class="lock-mark">🔒</span>
+      </div>
+      <p class="muted small">Copy this entire JSON payload into a new <code>.txt</code> file inside the Bulletin's <code>messages/</code> folder.</p>
+      <textarea id="output" rows="10" readonly spellcheck="false"></textarea>
+      <div class="button-row">
+        <button id="copy-button" class="primary-button" type="button">Copy ciphertext</button>
+        <button id="download-button" class="secondary-button" type="button">Download .txt</button>
+      </div>
+      <p id="output-status" class="status" role="status"></p>
+    </section>
+
+    <aside class="notice">
+      <strong>Keep your passphrase safe.</strong>
+      There is no password reset or recovery mechanism. If you lose the passphrase, the message cannot be recovered.
+    </aside>
+  </main>
+  <footer class="site-footer">AES-256-GCM · PBKDF2-SHA256 · Web Crypto API</footer>
+</body>
+</html>
